@@ -1,0 +1,120 @@
+.btn {
+  $root: &;
+
+  position: relative;
+  background-color: transparent;
+  border: 1px solid $color-black;
+  cursor: pointer;
+  width: 240px;
+  padding: 12px;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: $color-black;
+  display: flex;
+  justify-content: center;
+
+  &:not(.btn--plus, .btn--icon) {
+    #{$root}__text {
+      color: $color-white;
+      mix-blend-mode: difference;
+    }
+  }
+
+  &--standalone {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 100%;
+      top: 0;
+      right: 0;
+      left: 0;
+      background-color: $color-black;
+      transition: clip-path 0.3s $transition-300;
+      clip-path: polygon(51% 0, 51% 0, 51% 100%, 51% 100%);
+    }
+
+    &:hover::before,
+    :focus-visible::before {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+  }
+
+  &--plus {
+    border: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 130px;
+    gap: 20px;
+    font-size: 20px;
+    line-height: 24px;
+
+
+    #{$root}__icon {
+      height: 32px;
+      width: 32px;
+      transform: scale(0), rotate(0);
+      transition: $transition-300;
+    }
+
+    &:hover,
+    &:focus-visible {
+      #{$root}__icon {
+        transform: scale(1.25) rotate(90deg);
+        transition: $transition-300;
+      }
+    }
+  }
+
+  &--icon {
+    border-radius: 50%;
+    border: none;
+    height: 48px;
+    width: 48px;
+    align-items: center;
+    background-color: $color-black-20;
+    transition: $transition-300;
+
+    &:hover,
+    &:focus-visible {
+      transform: scale(1.33);
+      background-color: $color-black;
+    }
+  }
+
+  &__text {
+    z-index: 10;
+    color: $color-black;
+  }
+}
+
+@keyframes backgroundSlide {
+  0% {
+    clip-path: polygon(51% 0, 51% 0, 51% 100%, 51% 100%);
+    background-color: $color-black;
+  }
+
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    background-color: $color-black;
+  }
+}
+
+@keyframes backgroundSlideReverse {
+  0% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    background-color: $color-black;
+  }
+
+  100% {
+    clip-path: polygon(51% 0, 51% 0, 51% 100%, 51% 100%);
+    background-color: $color-black;
+
+  }
+}
